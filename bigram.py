@@ -15,11 +15,11 @@ n_head = 6
 n_layer = 6
 dropout = 0.2
 # ------------
-
+print("Running on:", device)
 torch.manual_seed(1337)
 
 
-with open('/Users/fahimeh/Projects/Data_science_prep/GPT/input.txt', 'r', encoding='utf-8') as f:
+with open('/home/fahimeh/workspace/Data_science_projects/GPT/input.txt', 'r', encoding='utf-8') as f:
     text = f.read()
 
 # here are all the unique characters that occur in this text
@@ -201,3 +201,4 @@ for iter in range(max_iters):
 # generate from the model
 context = torch.zeros((1, 1), dtype=torch.long, device=device)
 print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
+open('/home/fahimeh/workspace/Data_science_projects/GPT/more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
